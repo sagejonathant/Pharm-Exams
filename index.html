@@ -617,6 +617,61 @@ body.flash .tab.slot-tab{display:none}
   .pool .tile{flex:1 1 calc(50% - 4px)}
   .stats{font-size:12px;gap:11px}
 }
+/* ---------- drug search ---------- */
+.searchbtn{display:inline-flex;align-items:center;gap:6px}
+.searchbtn svg{flex:0 0 auto}
+.searchbtn .kbd{margin:0 0 0 2px}
+.overlay.top{align-items:flex-start;padding-top:min(8vh,64px)}
+.sheet.search{max-width:680px;padding:0;display:flex;flex-direction:column;max-height:86vh;overflow:hidden}
+.shead{display:flex;align-items:center;gap:10px;padding:12px 12px 12px 18px;border-bottom:1px solid var(--line-soft)}
+.shead > svg{flex:0 0 auto;color:var(--muted)}
+#search-input{
+  flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;
+  font:inherit;font-size:18px;color:var(--ink);padding:6px 0;
+}
+#search-input::placeholder{color:#97A4A8}
+#search-input::-webkit-search-cancel-button{display:none}
+.shead .closex{position:static;flex:0 0 auto}
+.sbody{overflow-y:auto;padding:12px 14px 18px;overscroll-behavior:contain}
+.smeta{font-size:12.5px;color:var(--muted);margin:0 4px 10px;line-height:1.45}
+.smeta b{color:var(--ink);font-weight:600}
+.sempty{font-size:14px;color:var(--muted);line-height:1.55;margin:4px 4px 0}
+.sempty .linkbtn{margin:0 2px;font-size:14px}
+.sgroup{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:16px 4px 8px}
+.slist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.sres{border:1px solid var(--line-soft);border-radius:10px;padding:11px 13px 12px;background:var(--panel)}
+.sr-top{display:flex;align-items:baseline;gap:4px 10px;flex-wrap:wrap}
+.sr-g{font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.sr-b{font-size:13.5px;color:var(--muted)}
+.sres mark{background:#FCE7A4;color:inherit;border-radius:2px;padding:0 1px}
+.sr-hit{margin-top:8px}
+.sr-hit + .sr-hit{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.sr-where{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.expill{display:inline-block;font-size:11.5px;font-weight:700;line-height:18px;padding:0 8px;border-radius:999px;color:#fff;background:var(--c,var(--accent))}
+.sr-row{display:flex;gap:8px;align-items:baseline;margin-top:5px;font-size:14.5px;font-weight:600;line-height:1.35}
+.sr-lbl{flex:0 0 74px;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.sr-fact{margin:7px 0 0;font-size:13.5px;line-height:1.5}
+.sr-more{margin-top:7px}
+.sr-more summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--accent);width:max-content;max-width:100%}
+.sr-more summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.sr-keys{margin:6px 0 0;padding-left:18px;font-size:13.5px;line-height:1.5}
+.sr-keys li{margin-bottom:3px}
+.sr-num{margin-top:9px;padding:8px 10px;border-radius:8px;background:var(--panel-2)}
+.sr-num b{display:block;font-size:13.5px;margin:4px 0 3px}
+.sr-num ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.5}
+.sr-num .nv{font-weight:600}
+.sr-num p{margin:5px 0 0;font-size:12.5px;color:var(--muted);line-height:1.45}
+.sr-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.found{outline:3px solid var(--accent)!important;outline-offset:3px;animation:foundpulse 1.2s ease 2}
+@keyframes foundpulse{0%,100%{box-shadow:0 0 0 0 var(--accent-soft)}50%{box-shadow:0 0 0 8px var(--accent-soft)}}
+@media (max-width:640px){
+  .overlay.top{padding:0}
+  .sheet.search{max-height:100vh;height:100%;border-radius:0}
+  .shead{padding-top:calc(10px + env(safe-area-inset-top))}
+  .sr-lbl{flex-basis:66px}
+}
+@media (pointer:coarse){ .searchbtn .kbd{display:none} }
+
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001ms!important;transition-duration:.001ms!important}
 }
@@ -651,6 +706,7 @@ body.flash .tab.slot-tab{display:none}
       <span class="stat">Misses <b id="s-miss">0</b></span>
       <span class="stat" id="s-timewrap">Time <b id="s-time">0:00</b></span>
     </div>
+    <button type="button" class="ghostbtn searchbtn" id="btn-search" aria-haspopup="dialog" aria-keyshortcuts="/" title="Search drugs (press /)"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Search<span class="kbd" aria-hidden="true">/</span></button>
     <button type="button" class="switch" id="btn-speed" role="switch" aria-checked="false"><span class="sw-track" aria-hidden="true"><span class="sw-knob"></span></span>Speed round</button>
     <button class="ghostbtn" id="btn-review" aria-pressed="false">Review</button>
     <button class="ghostbtn" id="btn-flash" aria-pressed="false">Flashcards</button>
@@ -712,6 +768,17 @@ body.flash .tab.slot-tab{display:none}
       <button class="btn sec" id="r-close">Close and explore</button>
     </div>
     <div class="key" id="r-keybox" hidden></div>
+  </div>
+</div>
+
+<div class="overlay top" id="searchlay" hidden>
+  <div class="sheet search" role="dialog" aria-modal="true" aria-label="Search drugs">
+    <div class="shead">
+      <svg width="20" height="20" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1.6"/><path d="M11 11l3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input type="search" id="search-input" placeholder="Generic name, brand name, or class" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Search drugs" aria-controls="search-results">
+      <button class="closex" id="search-close" aria-label="Close search">&times;</button>
+    </div>
+    <div class="sbody" id="search-results" aria-live="polite"></div>
   </div>
 </div>
 
@@ -4005,7 +4072,7 @@ function moveCard(d){
 
 document.addEventListener('keydown', e=>{
   if(!flashMode || !F || F.i >= F.cards.length) return;
-  if(!$('#infolay').hidden || !$('#overlay').hidden) return;
+  if(!$('#infolay').hidden || !$('#overlay').hidden || !$('#searchlay').hidden) return;
   if(e.altKey || e.ctrlKey || e.metaKey) return;
   const t = e.target, tag = (t.tagName||'').toLowerCase();
   if(tag==='input' || tag==='textarea' || tag==='select') return;
@@ -4042,7 +4109,7 @@ $('#chk-fill').addEventListener('change', e=>{
 });
 
 /* one place to switch between drill, review, and flashcards */
-function setMode(mode){
+function setMode(mode, key){
   reviewMode = mode==='review';
   flashMode = mode==='flash';
   document.body.classList.toggle('review', reviewMode);
@@ -4054,7 +4121,7 @@ function setMode(mode){
   fl.textContent = flashMode ? 'Back to drill' : 'Flashcards';
   $('#overlay').hidden = true;
   closeInfo();
-  startRound(S.key);
+  startRound(key || S.key);
 }
 
 /* ============================================================
@@ -4104,7 +4171,8 @@ $('#r-key').addEventListener('click',buildKey);
 $('#r-close').addEventListener('click',()=>{ $('#overlay').hidden=true; });
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){
-    if(!$('#infolay').hidden) closeInfo();
+    if(!$('#infolay').hidden){ closeInfo(); if(!$('#searchlay').hidden && searchReturn) searchReturn.focus(); }
+    else if(!$('#searchlay').hidden) closeSearch();
     else if(!$('#overlay').hidden) $('#overlay').hidden=true;
     else if(S && S.selected){ S.selected.classList.remove('selected'); S.selected=null; }
   }
@@ -4131,6 +4199,284 @@ document.querySelectorAll('.exams button').forEach(b=>{
     $('#overlay').hidden = true; closeInfo();
     if(first) startRound(first);
   });
+});
+
+/* ============================================================
+   DRUG SEARCH
+   One entry per generic name. Each entry lists every round it
+   appears in (exam, category, class, fact line, key teachings)
+   plus any numbers cards that name it.
+   ============================================================ */
+
+function norm(s){
+  return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')
+    .replace(/[^a-z0-9]+/g,' ').trim();
+}
+
+const DRUGS = (()=>{
+  const map = new Map();
+  ORDER.forEach(rk=>{
+    const R = ROUNDS[rk];
+    if(!R.bins) return;
+    R.bins.forEach(bin=>{
+      bin.items.forEach(it=>{
+        const k = norm(it.g);
+        let d = map.get(k);
+        if(!d){ d = {g:it.g, brands:[], hits:[], nums:[]}; map.set(k, d); }
+        (it.b ? it.b.split(/,\s*/) : []).forEach(x=>{ if(x && !d.brands.includes(x)) d.brands.push(x); });
+        const c = bin.classes && bin.classes.find(x=>x.id===it.c);
+        d.hits.push({round:rk, exam:examOf(rk), roundTitle:R.title, accent:R.accent,
+                     bin:bin.id, cat:bin.name, cls:c ? c.n : '', f:it.f||'', x:!!it.x,
+                     keys:KEY[bin.id]||[]});
+      });
+    });
+  });
+  const list = [...map.values()];
+  list.forEach(d=>{
+    d.nG = norm(d.g);
+    d.nB = d.brands.map(norm);
+    d.nC = d.hits.map(h=>norm(h.cat+' '+h.cls+' '+h.roundTitle)).join(' | ');
+    d.nF = d.hits.map(h=>norm(h.f)).join(' | ');
+    d.nK = [...new Set(d.hits.flatMap(h=>h.keys))].map(norm).join(' | ');
+  });
+  return list;
+})();
+
+/* numbers cards from the slot rounds, attached to the drugs they name */
+const NUMCARDS = (()=>{
+  const out = [];
+  ORDER.forEach(rk=>{
+    const R = ROUNDS[rk];
+    if(R.bins) return;
+    R.items.forEach(it=>{
+      const rows = slotsOf(it, R).map(x=>({l:x.l, v:x.v}));
+      if(R.extra && it[R.extra.k]) rows.push({l:R.extra.l, v:it[R.extra.k]});
+      const card = {round:rk, exam:examOf(rk), roundTitle:R.title, accent:R.accent, id:it.id,
+                    name:it.name, sub: it.sub || [it.brand, it.cls].filter(Boolean).join(' · '),
+                    rows, why:it.why||'', used:false};
+      card.nText = norm(it.name+' '+(it.sub||'')+' '+(it.brand||''));
+      const padded = ' '+card.nText+' ';
+      DRUGS.forEach(d=>{
+        const forWholeClass = /^all /i.test(it.sub||'') && d.hits.some(h=>h.bin===it.info);
+        if(forWholeClass || padded.includes(' '+d.nG+' ')){ d.nums.push(card); card.used = true; }
+      });
+      out.push(card);
+    });
+  });
+  return out;
+})();
+
+function fieldTier(f, q){
+  if(!f) return 9;
+  if(f.startsWith(q)) return 0;
+  if((' '+f).includes(' '+q)) return 1;
+  if(f.includes(q)) return 2;
+  return 9;
+}
+function scoreDrug(d, q, toks){
+  const g = fieldTier(d.nG, q);
+  if(g < 9) return {s:g};
+  const b = Math.min(9, ...d.nB.map(x=>fieldTier(x, q)));
+  if(b < 9) return {s:3 + Math.min(b,1)};
+  if(d.nC.includes(q)) return {s:5};
+  const names = d.nG+' '+d.nB.join(' ')+' '+d.nC;
+  if(toks.length > 1 && toks.every(t=>names.includes(t))) return {s:6};
+  if(q.length >= 3){
+    if(d.nF.includes(q)) return {s:7};
+    if(d.nK.includes(q)) return {s:8, inKeys:true};
+    const all = names+' '+d.nF+' '+d.nK;
+    if(toks.length > 1 && toks.every(t=>all.includes(t))) return {s:8, inKeys:true};
+  }
+  return null;
+}
+
+/* typo rescue: edit distance against generic and brand names */
+function editDist(a, b){
+  if(Math.abs(a.length-b.length) > 3) return 99;
+  let prev = Array.from({length:b.length+1}, (_,i)=>i);
+  for(let i=1;i<=a.length;i++){
+    const cur = [i];
+    for(let j=1;j<=b.length;j++){
+      cur[j] = Math.min(prev[j]+1, cur[j-1]+1, prev[j-1]+(a[i-1]===b[j-1]?0:1));
+    }
+    prev = cur;
+  }
+  return prev[b.length];
+}
+function fuzzy(q){
+  const lim = q.length <= 5 ? 1 : q.length <= 8 ? 2 : 3;
+  const out = [];
+  DRUGS.forEach(d=>{
+    const cands = [d.nG, ...d.nG.split(' '), ...d.nB, ...d.nB.flatMap(x=>x.split(' '))].filter(w=>w.length >= 4);
+    let best = 99;
+    cands.forEach(w=>{ best = Math.min(best, editDist(q, w), editDist(q, w.slice(0, q.length))+1); });
+    if(best <= lim) out.push({d, s:best});
+  });
+  return out.sort((a,b)=>a.s-b.s || a.d.g.localeCompare(b.d.g)).slice(0, 8);
+}
+
+/* highlight query words inside plain text, escaping everything else */
+function hl(text, toks){
+  if(!toks.length) return esc(text);
+  const re = new RegExp('('+toks.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')', 'gi');
+  return String(text).split(re).map((p,i)=> i%2 ? '<mark>'+esc(p)+'</mark>' : esc(p)).join('');
+}
+
+function numHTML(n, toks){
+  return '<div class="sr-num">'+
+    '<div class="sr-where"><span class="expill" style="--c:'+n.accent+'">Exam '+n.exam+'</span>'+esc(n.roundTitle)+'</div>'+
+    '<b>'+hl(n.name, toks)+(n.sub ? ' <span class="sr-b">'+hl(n.sub, toks)+'</span>' : '')+'</b>'+
+    '<ul>'+n.rows.map(r=>'<li>'+esc(r.l)+': <span class="nv">'+esc(r.v)+'</span></li>').join('')+'</ul>'+
+    (n.why ? '<p>'+esc(n.why)+'</p>' : '')+
+    '<div class="sr-actions"><button type="button" class="ghostbtn tiny" data-act="gotonum" data-round="'+n.round+'" data-id="'+n.id+'">Show on review board</button></div>'+
+  '</div>';
+}
+
+function drugHTML(d, toks, openKeys){
+  const hits = d.hits.map(h=>{
+    const bonus = h.x ? '<span class="bonus-tag">bonus</span>' : '';
+    return '<div class="sr-hit">'+
+      '<div class="sr-where"><span class="expill" style="--c:'+h.accent+'">Exam '+h.exam+'</span>'+esc(h.roundTitle)+' round'+bonus+'</div>'+
+      '<div class="sr-row"><span class="sr-lbl">Category</span><span>'+hl(h.cat, toks)+'</span></div>'+
+      (h.cls ? '<div class="sr-row"><span class="sr-lbl">Class</span><span>'+hl(h.cls, toks)+'</span></div>' : '')+
+      (h.f ? '<p class="sr-fact">'+hl(h.f, toks)+'</p>' : '')+
+      (h.keys.length ? '<details class="sr-more"'+(openKeys?' open':'')+'><summary>Key points for this class</summary>'+
+        '<ul class="sr-keys">'+h.keys.map(k=>'<li>'+hl(k, toks)+'</li>').join('')+'</ul></details>' : '')+
+      '<div class="sr-actions">'+
+        '<button type="button" class="ghostbtn tiny" data-act="notes" data-bin="'+h.bin+'">Full class notes</button>'+
+        '<button type="button" class="ghostbtn tiny" data-act="goto" data-round="'+h.round+'" data-g="'+esc(d.g)+'">Show on review board</button>'+
+      '</div>'+
+    '</div>';
+  }).join('');
+  const nums = d.nums.length
+    ? '<details class="sr-more"'+(openKeys?' open':'')+'><summary>Numbers to know ('+d.nums.length+')</summary>'+d.nums.map(n=>numHTML(n, toks)).join('')+'</details>'
+    : '';
+  return '<li class="sres">'+
+    '<div class="sr-top"><span class="sr-g">'+hl(d.g, toks)+'</span>'+
+      (d.brands.length ? '<span class="sr-b">'+hl(d.brands.join(', '), toks)+'</span>' : '')+
+    '</div>'+hits+nums+'</li>';
+}
+
+const EXAMPLES = ['Zosyn', 'metformin', 'macrolide', 'Dilantin', 'opioid'];
+const MAXRES = 40;
+
+function runSearch(){
+  const raw = $('#search-input').value;
+  const q = norm(raw);
+  const box = $('#search-results');
+  const exams = new Set(DRUGS.flatMap(d=>d.hits.map(h=>h.exam))).size;
+
+  if(!q){
+    box.innerHTML = '<p class="sempty">Search <b>'+DRUGS.length+'</b> drugs across all '+exams+' exams by generic name, brand name, or class. '+
+      'Each result shows the exam, the category and class it belongs to, its key points, and any numbers to know.</p>'+
+      '<p class="sempty" style="margin-top:10px">Try '+EXAMPLES.map(x=>'<button type="button" class="linkbtn" data-try="'+x+'">'+x+'</button>').join(', ')+'.</p>';
+    return;
+  }
+  const toks = q.split(' ').filter(Boolean);
+  const hits = [];
+  DRUGS.forEach(d=>{ const r = scoreDrug(d, q, toks); if(r) hits.push({d, ...r}); });
+  hits.sort((a,b)=>a.s-b.s || a.d.g.localeCompare(b.d.g));
+
+  let html = '';
+  let shown = hits.slice(0, MAXRES);
+  if(hits.length){
+    const nameMatches = hits.filter(h=>h.s <= 6).length;
+    html += '<p class="smeta"><b>'+hits.length+'</b> '+(hits.length===1?'drug':'drugs')+
+      (hits.length > MAXRES ? ', showing the first '+MAXRES : '')+
+      (nameMatches < hits.length ? '. Name and class matches come first; the rest matched words in the notes.' : '.')+'</p>';
+  } else {
+    const fz = q.length >= 4 ? fuzzy(q) : [];
+    if(fz.length){
+      html += '<p class="smeta">No exact match for <b>'+esc(raw.trim())+'</b>. Closest names:</p>';
+      shown = fz;
+    }
+  }
+  const openKeys = shown.length <= 2;
+  if(shown.length){
+    html += '<ul class="slist">'+shown.map(h=>drugHTML(h.d, hits.length ? toks : [], openKeys || h.inKeys)).join('')+'</ul>';
+  }
+
+  /* numbers cards that match but are not already shown under a drug above */
+  const inside = new Set(shown.flatMap(h=>h.d.nums));
+  const nc = q.length >= 3 ? NUMCARDS.filter(n=>!inside.has(n) && n.nText.includes(q)) : [];
+  if(nc.length){
+    html += '<h3 class="sgroup">Numbers cards</h3><ul class="slist">'+nc.map(n=>'<li class="sres">'+numHTML(n, toks)+'</li>').join('')+'</ul>';
+  }
+
+  if(!shown.length && !nc.length){
+    html = '<p class="sempty">Nothing on your med lists matches <b>'+esc(raw.trim())+'</b>. Check the spelling, or try the brand name or the class.</p>';
+  }
+  box.innerHTML = html;
+  box.scrollTop = 0;
+}
+
+let searchReturn = null;
+function openSearch(){
+  $('#overlay').hidden = true;
+  closeInfo();
+  if(S && S.selected){ S.selected.classList.remove('selected'); S.selected = null; }
+  $('#searchlay').hidden = false;
+  const inp = $('#search-input');
+  runSearch();
+  inp.focus();
+  inp.select();
+}
+function closeSearch(){
+  $('#searchlay').hidden = true;
+  $('#btn-search').focus({preventScroll:true});
+}
+
+/* jump to the drug on the review board for its round and outline it */
+function flashFound(el){
+  if(!el) return;
+  el.scrollIntoView({block:'center', behavior:'smooth'});
+  el.classList.add('found');
+  setTimeout(()=>el.classList.remove('found'), 2800);
+}
+function gotoDrug(round, g){
+  $('#searchlay').hidden = true;
+  setMode('review', round);
+  const tile = [...document.querySelectorAll('#board .tile')].find(t=>t.dataset.g===g);
+  flashFound(tile ? (tile.closest('.subrow') || tile.closest('.bin')) : null);
+}
+function gotoNum(round, id){
+  $('#searchlay').hidden = true;
+  setMode('review', round);
+  flashFound([...document.querySelectorAll('#board .icard')].find(c=>c.dataset.ins===id));
+}
+
+$('#btn-search').addEventListener('click', openSearch);
+$('#search-close').addEventListener('click', closeSearch);
+$('#search-input').addEventListener('input', runSearch);
+$('#search-input').addEventListener('keydown', e=>{
+  if(e.key==='Enter'){ e.preventDefault(); const b = $('#search-results button[data-act], #search-results summary'); if(b) b.focus(); }
+});
+$('#searchlay').addEventListener('click', e=>{
+  if(e.target.id==='searchlay'){ closeSearch(); return; }
+  const t = e.target.closest('[data-try]');
+  if(t){ $('#search-input').value = t.dataset.try; runSearch(); $('#search-input').focus(); return; }
+  const a = e.target.closest('[data-act]');
+  if(!a) return;
+  if(a.dataset.act==='notes'){ searchReturn = a; openInfo(a.dataset.bin); }
+  else if(a.dataset.act==='goto') gotoDrug(a.dataset.round, a.dataset.g);
+  else if(a.dataset.act==='gotonum') gotoNum(a.dataset.round, a.dataset.id);
+});
+/* closing class notes opened from a result puts focus back on that result */
+['#info-close','#infolay'].forEach(sel=>$(sel).addEventListener('click', e=>{
+  if(sel==='#infolay' && e.target.id!=='infolay') return;
+  if(!$('#searchlay').hidden && searchReturn) setTimeout(()=>searchReturn.focus(), 0);
+}));
+/* press / (or Ctrl+K / Cmd+K) anywhere to search */
+document.addEventListener('keydown', e=>{
+  const tag = (e.target.tagName||'').toLowerCase();
+  const typing = tag==='input' || tag==='textarea' || e.target.isContentEditable;
+  const slash = e.key==='/' && !typing && !e.ctrlKey && !e.metaKey && !e.altKey;
+  const ctrlK = (e.ctrlKey || e.metaKey) && (e.key==='k' || e.key==='K');
+  if(!slash && !ctrlK) return;
+  if(!$('#searchlay').hidden){ if(ctrlK){ e.preventDefault(); $('#search-input').focus(); } return; }
+  if(drag) return;
+  e.preventDefault();
+  openSearch();
 });
 
 /* open on the newest exam */
